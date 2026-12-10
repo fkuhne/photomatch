@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  PhotoMatch's landing page (plan step 2.46, record 0020). Served by GitHub Pages from the
+  PhotoMatch's landing page (plan step 2.46, record 0020; written again for 0.4.0, step 2.98). Served by GitHub Pages from the
   releases repository's gh-pages branch. app/scripts/publish-site.sh fills in the tokens in double braces
   from the release itself, copies the icon from the app, and pushes it. It loads nothing from any
   other site: no fonts, scripts, analytics or cookies.
@@ -9,10 +9,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhotoMatch · Cull your photos faster</title>
-<meta name="description" content="PhotoMatch is a free beta for photographers, on macOS and Windows: a fast grid for your RAW photos, culling from the keyboard, and your picks, stars and labels handed to Lightroom and Capture One. It never changes your photos.">
-<meta property="og:title" content="PhotoMatch · Cull your photos faster">
-<meta property="og:description" content="A fast grid for your RAW photos, culling from the keyboard, and your choices handed to Lightroom and Capture One. Free beta for macOS and Windows.">
+<title>PhotoMatch · Cull your photos</title>
+<meta name="description" content="PhotoMatch is a free beta for photographers, on macOS and Windows: cull RAW photos from the keyboard, compare similar frames, filter, tag, see them on a map, and hand your picks, stars and labels to Lightroom.">
+<meta property="og:title" content="PhotoMatch · Cull your photos">
+<meta property="og:description" content="Cull RAW photos from the keyboard, compare, filter, tag and map them, and hand your choices to Lightroom. Free beta for macOS and Windows.">
 <meta property="og:image" content="https://fkuhne.github.io/photomatch/assets/grid.jpg">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
@@ -210,7 +210,16 @@ nav .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
   color: var(--faint); font-size: 15px;
 }
 
-/* Features */
+/* Features: a plain list, two columns on a wide screen (the owner, 2026-12-03: simpler and direct). */
+.features { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px 48px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .features { grid-template-columns: repeat(2, 1fr); } }
+.features h3 { margin-bottom: 4px; }
+.features p { color: var(--muted); font-size: 15.5px; }
+.screens { display: grid; gap: 64px; }
+.screens .shot { margin: 0 auto; width: 100%; }
+.files { list-style: disc; padding-left: 20px; margin: 0 auto; max-width: 720px; color: var(--muted); display: grid; gap: 10px; }
+
+/* Install and donations: cards */
 .alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
@@ -234,14 +243,6 @@ nav .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
 .points li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: var(--muted); }
 .points li b { color: var(--text); font-weight: 650; }
 .points svg { color: var(--pick); margin-top: 3px; }
-
-/* What's coming */
-.coming .card { position: relative; overflow: hidden; }
-.coming .card::after {
-  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
-  background: linear-gradient(90deg, var(--blue), var(--teal));
-}
-.note { color: var(--faint); font-size: 14px; margin-top: 22px; text-align: center; }
 
 /* Install */
 .os { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
@@ -290,8 +291,7 @@ footer p { max-width: 820px; }
     </a>
     <div class="nav-links">
       <a href="#features">Features</a>
-      <a href="#compare">Compare</a>
-      <a href="#coming">Coming</a>
+      <a href="#screens">Screens</a>
       <a href="#install">Install</a>
       <a href="#problems">Report a problem</a>
       <div class="theme" role="group" aria-label="Colour theme">
@@ -307,26 +307,26 @@ footer p { max-width: 820px; }
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="pill"><span class="dot"></span><b>Free beta</b> · macOS and Windows · version 0.3.3</div>
-    <h1>Sort your photos faster, <span class="soft">and keep the ones you love.</span></h1>
-    <p class="lede">PhotoMatch opens a folder of RAW photos in a fast grid, lets you pick, reject, star and label them from the keyboard, and hands your choices to Lightroom and Capture One. It never changes your photos, and nothing leaves your computer.</p>
+    <div class="pill"><span class="dot"></span><b>Free beta</b> · macOS and Windows · version 0.4.0</div>
+    <h1>Cull your photos, <span class="soft">then take them to Lightroom.</span></h1>
+    <p class="lede">PhotoMatch opens a folder of RAW photos in a fast grid. You pick, reject, star and label them from the keyboard, and Lightroom reads your choices.</p>
     <p class="formats">Made for RAW files, from some 1,300 cameras and phones of over 80 makers, and DNG. JPEG, PNG, WebP, TIFF, BMP and GIF open too, and HEIC and AVIF, on Windows with Microsoft's extensions.</p>
     <p class="have" data-have hidden></p>
     <div class="downloads">
-      <a class="btn" href="https://github.com/fkuhne/photomatch/releases/download/v0.3.3/PhotoMatch_0.3.3_aarch64.dmg" data-os="mac">
+      <a class="btn" href="https://github.com/fkuhne/photomatch/releases/download/v0.4.0/PhotoMatch_0.4.0_aarch64.dmg" data-os="mac">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
-        <span>Download for Mac<span class="sub">Apple silicon · .dmg · 7.1 MB</span></span>
+        <span>Download for Mac<span class="sub">Apple silicon · .dmg · 11.0 MB</span></span>
       </a>
-      <a class="btn" href="https://github.com/fkuhne/photomatch/releases/download/v0.3.3/PhotoMatch_0.3.3_x64-setup.exe" data-os="windows">
+      <a class="btn" href="https://github.com/fkuhne/photomatch/releases/download/v0.4.0/PhotoMatch_0.4.0_x64-setup.exe" data-os="windows">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.3 10 3.2v7.7H2V4.3zm0 15.4 8 1.1v-7.6H2v6.5zM11 3l11-1.5v9.4H11V3zm0 18 11 1.5v-9.4H11V21z"/></svg>
-        <span>Download for Windows<span class="sub">64-bit · installer · 6.2 MB</span></span>
+        <span>Download for Windows<span class="sub">64-bit · installer · 9.8 MB</span></span>
       </a>
     </div>
     <p class="fine">Free while in beta. Not signed by Apple or Microsoft yet, so the first launch takes one more click: <a href="#install">see how</a>.</p>
 
     <figure class="shot">
-      <img src="assets/grid.jpg" width="2400" height="1538" alt="PhotoMatch's grid: a folder of landscape and street photos as thumbnails, some picked with stars and colour labels, with the Tools panel's sort and filters on the right.">
-      <figcaption>The grid, with the Tools panel's sort and filters. Every mark on a thumbnail is a key away.</figcaption>
+      <img src="assets/grid.jpg" width="2400" height="1543" alt="PhotoMatch's grid: photos as thumbnails, some picked, starred and labelled, with the Library panel's folders, sort and filters on the left and the Tools panel's tags and metadata on the right.">
+      <figcaption>The grid. The Library panel on the left chooses which photos show; the Tools panel on the right tags them, and shows and edits their metadata.</figcaption>
     </figure>
   </div>
 </header>
@@ -334,140 +334,66 @@ footer p { max-width: 820px; }
 <section class="alt" id="features">
   <div class="wrap">
     <div class="head center">
-      <span class="eyebrow">What the beta does</span>
-      <h2>From a full card to the keepers.</h2>
-      <p class="lede">Everything you need to cull a shoot before you import it, with your hands on the keyboard.</p>
+      <span class="eyebrow">Features</span>
+      <h2>What PhotoMatch does</h2>
     </div>
-    <div class="grid three">
-      <div class="card">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <h3>A grid that keeps up</h3>
-        <p>Thumbnails come from the previews your camera already stores, so a folder of thousands opens fast. Each keeps its photo's shape, and <kbd>+</kbd> <kbd>−</kbd> make them larger or smaller.</p>
-      </div>
-      <div class="card">
-        <div class="icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></div>
-        <h3>Sharp, to full resolution</h3>
-        <p>The photo view is as sharp as your screen. A click zooms in where you clicked, as far as the photo's full resolution, to check focus on an eye; <kbd>Ctrl</kbd> or <kbd>⌘</kbd> with the mouse wheel, or a pinch, zooms by steps.</p>
-      </div>
-      <div class="card">
-        <div class="icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div>
-        <h3>Cull at keyboard speed</h3>
-        <p><kbd>P</kbd> picks, <kbd>X</kbd> rejects, <kbd>1</kbd>–<kbd>5</kbd> give stars and <kbd>6</kbd>–<kbd>9</kbd> colour labels, on one photo or a hundred at once. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd> undoes.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="8.5" height="14" rx="1.5"/><rect x="13" y="5" width="8.5" height="14" rx="1.5"/></svg></div>
-        <h3>Compare up to four</h3>
-        <p>Similar frames side by side, zoomed and moved together. Pick the one, and the others step aside.</p>
-      </div>
-      <div class="card">
-        <div class="icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg></div>
-        <h3>Find any photo</h3>
-        <p>Sort by capture time, stars, pick or label. Filter by date, camera, lens, ISO, aperture, shutter speed, focal length, your tags and more.</p>
-      </div>
-      <div class="card">
-        <div class="icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7M4 13h7"/><rect x="4" y="7" width="16" height="3.5" rx="1"/><rect x="4" y="16" width="16" height="3.5" rx="1"/></svg></div>
-        <h3>Grouped your way</h3>
-        <p>Split the grid by day, month, place, camera, lens or focal length, each section named and counted. Places are named on your computer, offline.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
-        <h3>Your own tags</h3>
-        <p>Tag a shoot “Rafa &amp; Pam Wedding” or “Travel &gt; Portugal &gt; Lisbon”, on one photo or a hundred, and filter by them. Lightroom Classic gets them as keywords.</p>
-      </div>
-      <div class="card">
-        <div class="icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div>
-        <h3>Straight to Lightroom</h3>
-        <p>Your picks, stars and labels are saved as you go, in an XMP file beside each RAW file, where Lightroom Classic and Capture One read them. Your tags go there too, as Lightroom's keywords.</p>
-      </div>
-      <div class="card">
-        <div class="icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="m14.5 19 3-8 3 8M15.6 16.2h3.8"/></svg></div>
-        <h3>Easy on a big screen</h3>
-        <p><b>Settings → Text size</b> makes all of PhotoMatch's text larger, up to 200%, for a 4K display. The photos stay as they are.</p>
-      </div>
+    <ul class="features">
+      <li><h3>Culling from the keyboard</h3><p><kbd>P</kbd> picks, <kbd>X</kbd> rejects, <kbd>1</kbd>–<kbd>5</kbd> give stars and <kbd>6</kbd>–<kbd>9</kbd> colour labels, on one photo or many. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd> undoes.</p></li>
+      <li><h3>A fast grid</h3><p>Thumbnails come from the previews your camera stores, so a folder of thousands opens quickly. <kbd>+</kbd> and <kbd>−</kbd> make them larger or smaller.</p></li>
+      <li><h3>The photo view</h3><p>A click zooms in to the photo's full resolution, to check focus. Clipping and focus marks show over the photo.</p></li>
+      <li><h3>Compare</h3><p>Select similar frames and press <kbd>C</kbd>: up to 16 side by side, zoomed and moved together. <kbd>P</kbd> picks the one you choose.</p></li>
+      <li><h3>Sort, group and filter</h3><p>By capture time, stars, pick or label; grouped by day, place, camera or lens; filtered by date, camera, lens, ISO, aperture, shutter speed and more.</p></li>
+      <li><h3>Bursts</h3><p>Frames shot in a burst show as one, opened when you want them.</p></li>
+      <li><h3>Tags</h3><p>Your own tags, such as "Travel &gt; Portugal &gt; Lisbon", on one photo or many. Lightroom reads them as keywords.</p></li>
+      <li><h3>Metadata</h3><p>The time, time zone, place, camera, lens and description of the photos selected, and every EXIF, XMP and IPTC detail of one photo. Edit the time, place, camera, lens, title, caption, author and copyright of many photos at once, or remove where they were taken.</p></li>
+      <li><h3>Map</h3><p>Photos with a position on a map beside the grid. Select them by drawing a box, or keep the grid to the photos in view.</p></li>
+      <li><h3>Folders</h3><p>Your photo folders in a panel, counted. Move, copy, rename and send photos to the Trash, their JPEGs and sidecars with them, and an iPhone photo's edits and Live Photo movie.</p></li>
+      <li><h3>RAW files</h3><p>From some 1,300 cameras and phones, and DNG. JPEG, PNG, WebP, TIFF, BMP and GIF too, and HEIC and AVIF, on Windows with Microsoft's extensions.</p></li>
+      <li><h3>Lightroom</h3><p>Picks, stars, labels and tags are saved as you go, in an XMP sidecar beside each RAW file, where Lightroom reads them.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap screens">
+    <figure class="shot">
+      <img src="assets/view.jpg" width="2400" height="1543" alt="PhotoMatch's photo view: one photo large, with the Tools panel beside it showing its tags and metadata.">
+      <figcaption>The photo view, with the Tools panel beside it.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/compare.jpg" width="2400" height="1543" alt="PhotoMatch's Compare: two versions of a photo side by side, the active one outlined.">
+      <figcaption>Compare: similar frames side by side, zoomed together.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="assets/map.jpg" width="2400" height="1543" alt="PhotoMatch's Map beside the grid: photos grouped by country, and on a street map of Europe.">
+      <figcaption>The Map, beside the grid.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="alt" id="files">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow">Your files</span>
+      <h2>What PhotoMatch writes, and where</h2>
     </div>
+    <ul class="files">
+      <li>Picks, stars, labels and tags go into the XMP sidecar beside each RAW file, keeping what Lightroom wrote there.</li>
+      <li>Metadata you edit goes into a RAW file's sidecar, and into the file itself for DNG, JPEG and HEIC.</li>
+      <li>DNG, JPEG and other image files keep their ratings in PhotoMatch.</li>
+      <li>Photos go to the Trash or the Recycle Bin only when you ask, and come back with <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd>.</li>
+      <li>PhotoMatch works offline, with no account. It goes online only for the Map's street maps, from OpenFreeMap, after you say yes.</li>
+    </ul>
   </div>
 </section>
 
 <section class="band" id="support">
   <div class="wrap support">
-    <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.6C1.4 7.7 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.7C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.7 4.5 7.4C19.5 16.4 12 21 12 21z"/></svg></div>
     <span class="eyebrow">Support PhotoMatch</span>
-    <h2>Like it? Help it grow.</h2>
-    <p>PhotoMatch is free while it's in beta. If it saved you an evening of culling, a donation helps the next features get built, starting with one that learns your taste.</p>
+    <h2>Donations</h2>
+    <p>PhotoMatch is free while it's in beta. A donation helps the next versions get built.</p>
     <a class="btn" href="https://github.com/sponsors/fkuhne"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.6C1.4 7.7 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.7C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.7 4.5 7.4C19.5 16.4 12 21 12 21z"/></svg>Sponsor on GitHub</a>
-    <p class="fine">Not in a position to donate? <a href="https://github.com/fkuhne/photomatch/issues">Problems and ideas</a> help just as much.</p>
-  </div>
-</section>
-
-<section id="compare">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">Compare</span>
-      <h2>Ten frames of one moment? Keep the best.</h2>
-      <p class="lede">Select them and press <kbd>C</kbd>. Up to four show side by side; a click zooms every one at the same spot, and dragging moves them together.</p>
-      <ul class="points">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b><kbd>P</kbd> chooses one:</b> it picks the outlined photo and unpicks the others.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b><kbd>X</kbd> rejects it,</b> and the next photo takes its place. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd> brings it back.</span></li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>Want two?</b> <kbd>Shift</kbd>+<kbd>P</kbd> picks one and leaves the rest as they are.</span></li>
-      </ul>
-    </div>
-    <figure class="shot">
-      <img src="assets/compare.jpg" width="2400" height="1537" alt="PhotoMatch's Compare: four similar photos side by side, the active one outlined.">
-    </figure>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <div class="head center">
-      <span class="eyebrow">Your photos stay yours</span>
-      <h2>Built around your files.</h2>
-    </div>
-    <div class="grid three">
-      <div class="card">
-        <div class="icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3>It never changes a photo</h3>
-        <p>PhotoMatch only reads your files. Ratings and tags go into the XMP file beside a RAW file, keeping whatever else Lightroom wrote there.</p>
-      </div>
-      <div class="card">
-        <div class="icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7M20 12a8 8 0 0 1-13.7 5.7"/><path d="m3 3 18 18"/></svg></div>
-        <h3>Nothing leaves your computer</h3>
-        <p>No account, no cloud, no upload. PhotoMatch works offline and never connects to the internet, not even to check for updates.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
-        <h3>Made for RAW, open to the rest</h3>
-        <p>RAW files from some 1,300 cameras and phones, from Canon, Nikon, Sony and Fujifilm to Leica and Hasselblad, and DNG. JPEG, PNG, WebP, TIFF, BMP and GIF too, and HEIC and AVIF, on Windows with Microsoft's extensions. A RAW shot with a JPEG shows once.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="coming" id="coming">
-  <div class="wrap">
-    <div class="head center">
-      <span class="eyebrow">Coming next</span>
-      <h2>Next, it learns your taste.</h2>
-      <p class="lede">The beta is the start. Later versions will look at the photos themselves, on your computer, and help you choose.</p>
-    </div>
-    <div class="grid three">
-      <div class="card">
-        <div class="icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
-        <h3>Learns what you like</h3>
-        <p>It shows you two photos, and you pick one. Every pick teaches it your taste, not a generic idea of a good photo, and it ranks the rest of your library by it.</p>
-      </div>
-      <div class="card">
-        <div class="icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Spots the misses</h3>
-        <p>Blur, closed eyes and bad exposure, found for you, and the best one or two frames of a burst set apart.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-        <h3>Finds a photo by what's in it</h3>
-        <p>Type "foggy street at dusk" or "kid laughing", or ask for photos like this one, across your whole library.</p>
-      </div>
-    </div>
-    <p class="note">Plans, not promises: what comes first depends on what testers tell us.</p>
+    <p class="fine">Problems and ideas help as much: <a href="https://github.com/fkuhne/photomatch/issues">open an issue</a>.</p>
   </div>
 </section>
 
@@ -475,12 +401,12 @@ footer p { max-width: 820px; }
   <div class="wrap">
     <div class="head center">
       <span class="eyebrow">Install</span>
-      <h2>Up and running in a minute.</h2>
+      <h2>How to install it</h2>
       <p class="lede">PhotoMatch isn't signed by Apple or Microsoft yet, so your computer asks you once to confirm you trust it.</p>
     </div>
     <div class="grid">
       <div class="card">
-        <div class="os"><h3>macOS</h3><a class="btn small" href="https://github.com/fkuhne/photomatch/releases/download/v0.3.3/PhotoMatch_0.3.3_aarch64.dmg" data-os="mac">Download .dmg</a></div>
+        <div class="os"><h3>macOS</h3><a class="btn small" href="https://github.com/fkuhne/photomatch/releases/download/v0.4.0/PhotoMatch_0.4.0_aarch64.dmg" data-os="mac">Download .dmg</a></div>
         <p class="req">Apple silicon: M1 or later.</p>
         <ol class="steps">
           <li><span>Open the <b>.dmg</b>, and drag PhotoMatch to <b>Applications</b>.</span></li>
@@ -490,7 +416,7 @@ footer p { max-width: 820px; }
         </ol>
       </div>
       <div class="card">
-        <div class="os"><h3>Windows</h3><a class="btn small" href="https://github.com/fkuhne/photomatch/releases/download/v0.3.3/PhotoMatch_0.3.3_x64-setup.exe" data-os="windows">Download installer</a></div>
+        <div class="os"><h3>Windows</h3><a class="btn small" href="https://github.com/fkuhne/photomatch/releases/download/v0.4.0/PhotoMatch_0.4.0_x64-setup.exe" data-os="windows">Download installer</a></div>
         <p class="req">64-bit Windows.</p>
         <ol class="steps">
           <li><span>Run the <b>-setup.exe</b> installer.</span></li>
@@ -507,8 +433,8 @@ footer p { max-width: 820px; }
   <div class="wrap report">
     <div>
       <span class="eyebrow">Problems and ideas</span>
-      <h2>Something wrong? Tell us.</h2>
-      <p>This is a beta, and things may break. Open an issue: say what you did, what you expected and what happened, with your computer and its system. <b>Help → Diagnostics</b> in PhotoMatch shows what it measured; copy its text into the issue.</p>
+      <h2>Report a problem</h2>
+      <p>This is a beta, and things may break. Open an issue: say what you did, what you expected and what happened, with your computer and its system. Help → Diagnostics in PhotoMatch shows what it measured; copy its text into the issue.</p>
     </div>
     <a class="btn primary" href="https://github.com/fkuhne/photomatch/issues">Report a problem or an idea</a>
   </div>
@@ -518,7 +444,7 @@ footer p { max-width: 820px; }
 <footer>
   <div class="wrap">
     <div class="row">
-      <a class="brand" href="#top"><img src="assets/icon-128.png" alt="" width="22" height="22">PhotoMatch 0.3.3</a>
+      <a class="brand" href="#top"><img src="assets/icon-128.png" alt="" width="22" height="22">PhotoMatch 0.4.0</a>
       <div class="links">
         <a href="https://github.com/fkuhne/photomatch/releases">Releases</a>
         <a href="https://github.com/fkuhne/photomatch/issues">Issues</a>
@@ -526,7 +452,7 @@ footer p { max-width: 820px; }
       </div>
     </div>
     <div class="row">
-      <p>© 2026 Felipe Kühne. Free to use during the beta, under <a href="https://github.com/fkuhne/photomatch/blob/main/LICENSE.txt">its licence</a>. PhotoMatch works only on your computer. It never connects to the internet: no account, no tracking, and nothing about you or your photos is sent anywhere. Help → Check for Updates opens a page in your browser, telling it only which version you have. This page sets no cookies and counts no visitors.</p>
+      <p>© 2026 Felipe Kühne. Free to use during the beta, under <a href="https://github.com/fkuhne/photomatch/blob/main/LICENSE.txt">its licence</a>. PhotoMatch works on your computer: no account, no tracking, and nothing about you or your photos is sent anywhere. It connects to the internet only for the Map's street maps, and only if you say yes. Help → Check for Updates opens a page in your browser, telling it only which version you have. This page sets no cookies and counts no visitors.</p>
     </div>
     <div class="row">
       <p>Built with Tauri, React, LibRaw, Adobe's XMP Toolkit and other open-source libraries. LibRaw is used under the CDDL 1.0, and its source comes with each release. The photos in the screenshots are the author's.</p>
@@ -579,7 +505,7 @@ footer p { max-width: 820px; }
 // it's the newest. The app stays offline; this is the browser's request.
 (function () {
   var have = new URLSearchParams(location.search).get("have");
-  var newest = "0.3.3";
+  var newest = "0.4.0";
   if (!have || !/^\d+\.\d+\.\d+$/.test(have)) return;
   var parts = function (v) { return v.split(".").map(Number); };
   var a = parts(have), b = parts(newest), order = 0;
