@@ -9,10 +9,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhotoMatch · Cull your photos</title>
-<meta name="description" content="PhotoMatch is a free beta for photographers, on macOS and Windows: cull RAW photos from the keyboard, compare similar frames, filter, tag, see them on a map, and hand your picks, stars and labels to Lightroom.">
-<meta property="og:title" content="PhotoMatch · Cull your photos">
-<meta property="og:description" content="Cull RAW photos from the keyboard, compare, filter, tag and map them, and hand your choices to Lightroom. Free beta for macOS and Windows.">
+<title>PhotoMatch · A feature-rich app to review and organize your photos</title>
+<meta name="description" content="PhotoMatch is a free beta for photographers, on macOS and Windows: a feature-rich app to review and organize your photos. Pick and rate them from the keyboard, compare similar frames, sort, filter and tag them, edit their metadata and see them on a map.">
+<meta property="og:title" content="PhotoMatch · A feature-rich app to review and organize your photos">
+<meta property="og:description" content="A feature-rich app to review and organize your photos: pick and rate them from the keyboard, compare, filter, tag, edit their metadata and map them. Free beta for macOS and Windows.">
 <meta property="og:image" content="https://fkuhne.github.io/photomatch/assets/grid.jpg">
 <meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
@@ -37,8 +37,11 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   --blue: #2f6fd8;
   --teal: #2fae8e;
   --pick: #3f9a4f;
-  --glow: rgba(47, 111, 216, .14);
-  --glow-2: rgba(47, 174, 142, .12);
+  /* The glows behind the page, in its own colours: the blue, the teal, the accent's orange and the donations' coral. */
+  --glow-blue: rgba(47, 111, 216, .24);
+  --glow-teal: rgba(47, 174, 142, .24);
+  --glow-orange: rgba(224, 149, 63, .28);
+  --glow-coral: rgba(229, 83, 75, .18);
   --shadow: 0 28px 60px -24px rgba(20, 20, 30, .38), 0 0 0 1px rgba(20, 20, 30, .07);
   color-scheme: light;
 }
@@ -52,8 +55,10 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
     --faint: #76767c;
     --line: #333336;
     --link: #f0b46e;
-    --glow: rgba(47, 111, 216, .22);
-    --glow-2: rgba(47, 174, 142, .16);
+    --glow-blue: rgba(47, 111, 216, .3);
+    --glow-teal: rgba(47, 174, 142, .22);
+    --glow-orange: rgba(224, 149, 63, .2);
+    --glow-coral: rgba(229, 83, 75, .16);
     --shadow: 0 30px 80px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .07);
     color-scheme: dark;
   }
@@ -67,8 +72,10 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   --faint: #76767c;
   --line: #333336;
   --link: #f0b46e;
-  --glow: rgba(47, 111, 216, .22);
-  --glow-2: rgba(47, 174, 142, .16);
+  --glow-blue: rgba(47, 111, 216, .3);
+  --glow-teal: rgba(47, 174, 142, .22);
+  --glow-orange: rgba(224, 149, 63, .2);
+  --glow-coral: rgba(229, 83, 75, .16);
   --shadow: 0 30px 80px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .07);
   color-scheme: dark;
 }
@@ -103,7 +110,15 @@ h3 { font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
 p { margin: 0; }
 .wrap { max-width: 1140px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .wrap { padding: 0 32px; } }
-section { padding: 88px 0; }
+section { padding: 88px 0; position: relative; isolation: isolate; }
+/* Each section's glows, of the hero's kind, above its own background and below its text. */
+section::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--glows, none); }
+#features { --glows: radial-gradient(760px 460px at 6% 10%, var(--glow-orange), transparent 70%), radial-gradient(820px 480px at 96% 92%, var(--glow-blue), transparent 70%); }
+#screens { --glows: radial-gradient(900px 600px at 94% 12%, var(--glow-teal), transparent 70%), radial-gradient(900px 600px at 6% 50%, var(--glow-coral), transparent 70%), radial-gradient(900px 600px at 94% 88%, var(--glow-blue), transparent 70%); }
+#files { --glows: radial-gradient(700px 420px at 94% 12%, var(--glow-teal), transparent 70%), radial-gradient(700px 420px at 6% 92%, var(--glow-orange), transparent 70%); }
+#support { --glows: radial-gradient(640px 380px at 16% 50%, var(--glow-orange), transparent 70%), radial-gradient(640px 380px at 84% 50%, var(--glow-coral), transparent 70%); }
+#install { --glows: radial-gradient(760px 460px at 6% 10%, var(--glow-blue), transparent 70%), radial-gradient(760px 460px at 94% 92%, var(--glow-teal), transparent 70%); }
+#problems { --glows: radial-gradient(700px 400px at 88% 50%, var(--glow-orange), transparent 70%), radial-gradient(600px 360px at 10% 50%, var(--glow-blue), transparent 70%); }
 .eyebrow {
   display: inline-block;
   font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase;
@@ -168,10 +183,15 @@ nav .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
 /* The top of the page */
 .hero { padding: 72px 0 40px; position: relative; text-align: center; }
 .hero::before {
-  content: ""; position: absolute; inset: -60px 0 auto; height: 620px; z-index: -1;
+  content: ""; position: absolute; inset: -60px 0 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(520px 320px at 30% 30%, var(--glow), transparent 70%),
-    radial-gradient(520px 320px at 72% 40%, var(--glow-2), transparent 70%);
+    radial-gradient(600px 380px at 20% 230px, var(--glow-blue), transparent 70%),
+    radial-gradient(560px 320px at 50% 80px, var(--glow-coral), transparent 70%),
+    radial-gradient(600px 380px at 80% 250px, var(--glow-teal), transparent 70%),
+    radial-gradient(720px 400px at 50% 480px, var(--glow-orange), transparent 70%),
+    radial-gradient(900px 560px at 8% 72%, var(--glow-teal), transparent 70%),
+    radial-gradient(900px 560px at 92% 64%, var(--glow-blue), transparent 70%),
+    radial-gradient(800px 420px at 50% 100%, var(--glow-coral), transparent 70%);
 }
 .hero h1 { font-size: clamp(38px, 6.6vw, 68px); font-weight: 800; letter-spacing: -.035em; max-width: 900px; margin: 0 auto; }
 .hero h1 .soft { color: var(--muted); }
@@ -308,9 +328,9 @@ footer p { max-width: 820px; }
 <header class="hero" id="top">
   <div class="wrap">
     <div class="pill"><span class="dot"></span><b>Free beta</b> · macOS and Windows · version 0.4.0</div>
-    <h1>Cull your photos, <span class="soft">then take them to Lightroom.</span></h1>
-    <p class="lede">PhotoMatch opens a folder of RAW photos in a fast grid. You pick, reject, star and label them from the keyboard, and Lightroom reads your choices.</p>
-    <p class="formats">Made for RAW files, from some 1,300 cameras and phones of over 80 makers, and DNG. JPEG, PNG, WebP, TIFF, BMP and GIF open too, and HEIC and AVIF, on Windows with Microsoft's extensions.</p>
+    <h1>A feature-rich app <span class="soft">to review and organize your photos.</span></h1>
+    <p class="lede">PhotoMatch opens a folder of photos in a fast grid. Pick, reject, star and label them from the keyboard, compare similar frames at full resolution, sort, group and filter them, tag them, edit their metadata and see them on a map.</p>
+    <p class="formats">RAW files from some 1,300 cameras and phones of over 80 makers, DNG, JPEG, HEIC, AVIF, PNG, WebP, TIFF, BMP and GIF. HEIC and AVIF on Windows need Microsoft's extensions.</p>
     <p class="have" data-have hidden></p>
     <div class="downloads">
       <a class="btn" href="https://github.com/fkuhne/photomatch/releases/download/v0.4.0/PhotoMatch_0.4.0_aarch64.dmg" data-os="mac">
@@ -338,18 +358,18 @@ footer p { max-width: 820px; }
       <h2>What PhotoMatch does</h2>
     </div>
     <ul class="features">
-      <li><h3>Culling from the keyboard</h3><p><kbd>P</kbd> picks, <kbd>X</kbd> rejects, <kbd>1</kbd>–<kbd>5</kbd> give stars and <kbd>6</kbd>–<kbd>9</kbd> colour labels, on one photo or many. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd> undoes.</p></li>
+      <li><h3>Picks, stars and labels from the keyboard</h3><p><kbd>P</kbd> picks, <kbd>X</kbd> rejects, <kbd>1</kbd>–<kbd>5</kbd> give stars and <kbd>6</kbd>–<kbd>9</kbd> colour labels, on one photo or many. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd> undoes.</p></li>
       <li><h3>A fast grid</h3><p>Thumbnails come from the previews your camera stores, so a folder of thousands opens quickly. <kbd>+</kbd> and <kbd>−</kbd> make them larger or smaller.</p></li>
       <li><h3>The photo view</h3><p>A click zooms in to the photo's full resolution, to check focus. Clipping and focus marks show over the photo.</p></li>
       <li><h3>Compare</h3><p>Select similar frames and press <kbd>C</kbd>: up to 16 side by side, zoomed and moved together. <kbd>P</kbd> picks the one you choose.</p></li>
       <li><h3>Sort, group and filter</h3><p>By capture time, stars, pick or label; grouped by day, place, camera or lens; filtered by date, camera, lens, ISO, aperture, shutter speed and more.</p></li>
       <li><h3>Bursts</h3><p>Frames shot in a burst show as one, opened when you want them.</p></li>
-      <li><h3>Tags</h3><p>Your own tags, such as "Travel &gt; Portugal &gt; Lisbon", on one photo or many. Lightroom reads them as keywords.</p></li>
+      <li><h3>Tags</h3><p>Your own tags, such as "Travel &gt; Portugal &gt; Lisbon", on one photo or many.</p></li>
       <li><h3>Metadata</h3><p>The time, time zone, place, camera, lens and description of the photos selected, and every EXIF, XMP and IPTC detail of one photo. Edit the time, place, camera, lens, title, caption, author and copyright of many photos at once, or remove where they were taken.</p></li>
       <li><h3>Map</h3><p>Photos with a position on a map beside the grid. Select them by drawing a box, or keep the grid to the photos in view.</p></li>
       <li><h3>Folders</h3><p>Your photo folders in a panel, counted. Move, copy, rename and send photos to the Trash, their JPEGs and sidecars with them, and an iPhone photo's edits and Live Photo movie.</p></li>
-      <li><h3>RAW files</h3><p>From some 1,300 cameras and phones, and DNG. JPEG, PNG, WebP, TIFF, BMP and GIF too, and HEIC and AVIF, on Windows with Microsoft's extensions.</p></li>
-      <li><h3>Lightroom</h3><p>Picks, stars, labels and tags are saved as you go, in an XMP sidecar beside each RAW file, where Lightroom reads them.</p></li>
+      <li><h3>File formats</h3><p>RAW files from some 1,300 cameras and phones, DNG, JPEG, HEIC, AVIF, PNG, WebP, TIFF, BMP and GIF. HEIC and AVIF on Windows with Microsoft's extensions.</p></li>
+      <li><h3>XMP sidecars</h3><p>Picks, stars, labels and tags are saved as you go, in an XMP sidecar beside each RAW file, which Lightroom reads.</p></li>
     </ul>
   </div>
 </section>
@@ -378,7 +398,7 @@ footer p { max-width: 820px; }
       <h2>What PhotoMatch writes, and where</h2>
     </div>
     <ul class="files">
-      <li>Picks, stars, labels and tags go into the XMP sidecar beside each RAW file, keeping what Lightroom wrote there.</li>
+      <li>Picks, stars, labels and tags go into the XMP sidecar beside each RAW file, keeping what other apps wrote there.</li>
       <li>Metadata you edit goes into a RAW file's sidecar, and into the file itself for DNG, JPEG and HEIC.</li>
       <li>DNG, JPEG and other image files keep their ratings in PhotoMatch.</li>
       <li>Photos go to the Trash or the Recycle Bin only when you ask, and come back with <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd>.</li>
